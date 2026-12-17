@@ -1,9 +1,9 @@
 {
-  "version": "web-0.1",
-  "embedded_models": 40,
-  "embedded_raw_bytes": 10436760,
-  "phone_html_bytes": 2608175,
-  "three_cdn": "https://cdn.jsdelivr.net/npm/three@0.182.0/",
-  "sha256": "89cefc53deb000a51076249e008b270e788cbf4500dce83370127763bc9148e6",
-  "requires_internet": "Three.js CDN"
+  "version": "web-0.2",
+  "embedded_models": 94,
+  "embedded_raw_bytes": 89957280,
+  "phone_html_bytes": 22758573,
+  "engine": "Three.js 0.180.0 bundled",
+  "sha256": "0ae3c654861be2647bd8d0582ef514370f7b07f66e80e5dae22b54a726d2645d",
+  "requires_internet": "No CDN dependency; served over HTTP(S)"
 }
