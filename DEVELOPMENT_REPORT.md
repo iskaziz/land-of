@@ -1,39 +1,48 @@
-# LAND OF v0.2 — A–C implementation audit
-17 December 2026 | Release candidate, not production deployed.
+# LAND OF Web v0.3 – D–H implementation and validation
+17 December 2026. Release candidate; v0.2 public site and Roblox project are untouched. All five assembled kits and 1,864 source placement records retained unchanged.
 
-| Pass | Status | Evidence / limitation |
+| Pass | Status | Scope and remaining limitations |
 |---|---|---|
-| A01 | Implemented | Baseline web source and Roblox v1.1 assets inspected; incorrect wildlife matches identified. Full Roblox Studio runtime not audited. |
-| A02 | Implemented | Modular game, physics, character, interior, world-math and CSS; bundled release. Main orchestration remains game.js. |
-| A03 | Implemented | Stable IDs, world data, kit source node IDs/matrices. |
-| A04 | Implemented | SHA-256 manifest, source provenance, deterministic kit baker; rights confirmation remains external. |
-| A05 | Implemented | Progress, required-asset failure, gzip embedded assets, bundled engine, context loss recovery message. HTTP cache only (no service worker). |
-| A06 | Prepared | CI, manual deploy and rollback instructions; production repository unchanged. Actual development branch import pending. |
-| A07 | Implemented / verified offline | Debug query flag, automated geometry, GLB, rig, room and packing tests. Browser launch blocked. |
-| B01 | Implemented | Three genuine skinned character rigs (resident, hiker, ranger). |
-| B02 | Implemented / offline tested | Procedural bone-driven locomotion, idle, jump, and swim poses, not authored animation clips. |
-| B03 | Implemented | Acceleration, deceleration, facing interpolation and animation blending. |
-| B04 | Implemented / partial | Rotated footprint collision, swept steps, slope checks, gravity/fall treatment; no full rigid-body or individual stair mesh collision. |
-| B05 | Partial | Swimming, crouching and slope-climb assist implemented. No ledge-specific climbing. |
-| B06 | Implemented | Follow camera, obstacle pull-in, zoom and optional first-person; browser device test pending. |
-| B07 | Partial | Three existing presets and hair/skin/clothing tints; no interchangeable hairstyle or accessory creator. |
-| C01 | Implemented | Terrain height refinements, flattened districts, exact campground ground + water height sampling. |
-| C02 | Implemented / partial | Forest original asset placements preserved and exclusion zones adjusted; detailed forest ecology later. |
-| C03 | Implemented | Medieval village authored building and prop arrangement. |
-| C04 | Implemented | Japanese and NYC assembled layouts, pavement, street and buildings. |
-| C05 | Implemented | Cosy farm and campground/lake authored arrangement, original camp terrain, four remote buildings retained. |
-| C06 | Implemented / partial | Three traversable bridges, lake and corrected river surface; no new waterfall art. |
-| C07 | Implemented / partial | Offset cave chambers and collidable rocks; separate scene, not terrain CSG, no multi-level dungeon. |
-| C08 | Implemented / partial | Doorway interaction for 52 kit buildings, plus four outlying buildings; furnished role-based subscenes. Exact per-building floor plans still outstanding. |
-| C09 | Implemented | 500×500 footprint, district placements, boundary constraints, region map; expansion via data. |
+| D01 | Implemented | Daylight, fog, colour and storm lighting refinements; device visual QA pending. |
+| D02 | Implemented | Six weather states, rain particles, clouds, mist, wind, occasional storm flash; no physical rain collision. |
+| D03 | Implemented | Hour cycle, warmer dawn/dusk, night lamps and NPC activity changes. |
+| D04 | Partial | Tree sway, water variation, animated weather and articulated birds; individual baked district vegetation/props remain static. |
+| D05 | Implemented | Four seasonal terrain palettes, temperature and crop growth rates; no accumulated physical snow. |
+| D06 | Partial | Market day discount, limited-time travelling-merchant offers and storm-debris collection; no flooding or simulated destruction. |
+| E01 | Implemented | Original animal animation clips where provided; procedural bone poses on extracted farm skeletons. |
+| E02 | Implemented | Horses, cows, goats, chickens, sheep and pigs, using supplied models. |
+| E03 | Implemented | Deer, rabbits, foxes and frogs; habitat-oriented movement. |
+| E04 | Partial | Fish, ducks, butterfly and frog models; low-cost original articulated bird instances rather than skeletal bird art. |
+| E05 | Implemented | Walk, flee, rest, graze and owned follow modes; local obstacle avoidance, not a full predator-prey ecosystem. |
+| E06 | Implemented | Feed, affinity, ownership, produce, paired breeding, persistent young animals and gradual scale growth. |
+| E07 | Implemented | Visibility radius, finite starting population and maximum eight additional bred animals; no population migration/evolution. |
+| F01 | Implemented | 17 named residents with supplied occupation-specific rigs and clothing, bone-driven movement. |
+| F02 | Partial | Bounded grid A* with collision and diagonal checks; not a complete crowd simulator or interior navigation mesh. |
+| F03 | Implemented | Work, rest, meal, recreation, wander and market-event schedules. Schedule locations are local outdoor points, not actual indoor jobs. |
+| F04 | Partial | Distinct professions and local work areas, basic trader transactions; no simulated residential ownership or autonomous business accounting. |
+| F05 | Partial | Branching dialogue choices, role-specific guidance, persisted talk counts and gifts; no general natural-language NPC AI. |
+| F06 | Implemented / partial | Persistent trust and animal affinity; no broad faction or romance system. |
+| F07 | Implemented | Merchant, baker, farmer, ranger, blacksmith, guard, doctor, fisher, shopkeeper, courier and others; medical and guard services are not fully simulated. |
+| F08 | Partial | Market/merchant and storm-debris events, market schedule and price changes; not a full festival calendar. |
+| G01 | Implemented | Nearest contextual resource, animal, NPC, plot, fishing, station and door interactions. |
+| G02 | Implemented | 10 hotbar and 30 backpack slots; swap, equip and quantity/durability indicators. |
+| G03 | Partial | Item categories, stacks and tool durability; item rarity not developed. |
+| G04 | Implemented | Drop/pickup, consumables and placeables, inventory transfers. |
+| G05 | Implemented | Wood/ore/stone/fibre/berries, tool requirements and regeneration cooldowns; tree meshes remain standing. |
+| G06 | Implemented | 15-slot storage at town and placed chests; persistent contents. |
+| H01 | Implemented | 18 recipes, hand/workbench/fire rules and atomic resource consumption. |
+| H02 | Implemented | Crop plots, hoe, seeds, watering, growth, rainy weather and harvesting. |
+| H03 | Implemented | Bread, cooked fish and harvest stew, food effects. |
+| H04 | Implemented | Marked fishing sites, rod, bait, five-second channel, movement cancellation and catch. Fish species not separately modelled in inventory. |
+| H05 | Implemented | Optional food, water, rest and warmth system (off by default), temperature and health effects. |
+| H06 | Implemented | Deployable tent and campfire, rest/restore, camp and cooking stations. |
+| H07 | Implemented | Tool repair, plank/rope/bar/feed processing and copper tool upgrades. |
 
 ## Validation
-- Five source GLBs: 1,864 placement records verified against original node names/transforms.
-- 52 kit doorway markers tested to be outside all oriented building footprints; outlying portals computed separately, not independently tested.
-- 119 manifest entries checksum validated. 94 runtime GLBs parsed using Three.js GLTFLoader; all embedded assets decompress byte-for-byte. One previous external cow texture was removed by replacing the wrong cow with the source farm kit cow.
-- All 3 character rigs successfully loaded; bone pose changes validated.
-- Four role-based interior constructors tested in Node.
-- Rotated collision, swept motion, angle wrapping and bridge helper tests passed.
-- WebGL launch attempt failed because underlying Chromium executable was not available. No visual quality or physical device performance claims.
-- Phone build under 25,000,000 bytes. The larger build can take time to load on low-end mobile devices; test memory and thermals before expanding.
-- Current public repository and Roblox project left unchanged.
+- 102 runtime GLBs parsed using the bundled Three.js version; 128 stored manifest file hashes validated. 102 embedded assets decompress to the exact source bytes.
+- All 1,864 source kit transforms and 52 kit entrance markers regression checked.
+- Geometry helper tests, atomic item/recipe operations, resource regeneration, durability, crop growth, breeding, produce, storage, consumption, survival and route/schedule unit tests passed.
+- Actual Three.js scene-graph integration with loaded GLTF models and a minimal test DOM: all 17 residents and 41 animals constructed, 12 plots and 93 resource nodes in the test scene, update loop, gather operation, craft-panel callbacks and JSON state serialisation passed. This test uses a simplified ground/water sampler, no WebGL.
+- Phone HTML: 24,819,824 bytes at build time; under 25,000,000-byte limit. No CDN dependency.
+- Chromium wrapper exists but its executable is missing. No visual rendering, device FPS, thermal or actual touch performance certification. Test on your phone before production.
+- No live site deployment or Roblox code changes. Public-distribution licence remains user's responsibility.
