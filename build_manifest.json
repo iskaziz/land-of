@@ -1,0 +1,9 @@
+{
+  "version": "web-0.1",
+  "embedded_models": 40,
+  "embedded_raw_bytes": 10436760,
+  "phone_html_bytes": 2608175,
+  "three_cdn": "https://cdn.jsdelivr.net/npm/three@0.182.0/",
+  "sha256": "89cefc53deb000a51076249e008b270e788cbf4500dce83370127763bc9148e6",
+  "requires_internet": "Three.js CDN"
+}
